@@ -163,7 +163,7 @@
       <div class="plinks"><a href="https://github.com/kramarker/chicago-bikeshare-sql">Code</a><a href="https://github.com/kramarker/chicago-bikeshare-sql/blob/main/results/REPORT.md">Results</a><a href="https://github.com/kramarker/chicago-bikeshare-sql/blob/main/docs/DESIGN.md">Design</a></div>
       <p class="stack">SQL (SQLite) · Python standard library · pytest</p>
       <p>Loads 5.7 M public 2024 bike-share trips and NOAA daily weather into a normalized schema, then answers questions about weather, commuting, station imbalance and trip length in plain SQL.</p>
-      <div class="kpis"><span class="kpi"><b>2.39%</b> of rows rejected, each with a reason</span><span class="kpi">index: <b>4.2 s → 3.2 ms</b></span><span class="kpi"><b>34</b> tests</span></div>
+      <div class="kpis"><span class="kpi"><b>2.39%</b> of rows rejected, each with a reason</span><span class="kpi">index: <b>4.3 s → 3.7 ms</b></span><span class="kpi"><b>34</b> tests</span></div>
       <ul>
         <li>Validation, idempotent per-file transactions keyed by checksum, foreign keys and <code>CHECK</code> constraints. A re-run skips files it has already loaded.</li>
         <li>Queries use joins, CTEs and window functions. Indexes are justified with <code>EXPLAIN QUERY PLAN</code> and before/after timings.</li>
