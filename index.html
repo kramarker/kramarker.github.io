@@ -69,6 +69,7 @@
     <div class="links">
       <a href="https://github.com/kramarker">GitHub</a>
       <a href="https://www.linkedin.com/in/-markantar">LinkedIn</a>
+      <a href="mailto:markantar30@gmail.com">markantar30@gmail.com</a>
     </div>
   </div>
 </header>
@@ -94,7 +95,7 @@
       </ul>
       <div class="label">Key design constraint</div>
       <p>A 640×480 framebuffer would need 3.69 Mbit, against about 2.7 Mbit of block RAM. So the renderer computes every pixel on the fly from game state, about 18.4 M pixels/s, or five CPU cycles per pixel.</p>
-      <p class="note">The images are RTL-simulation output, not photos of the board. The source isn't public so future students can't copy it; the case study covers the design and results.</p>
+      <p class="note">The images are RTL-simulation output, not photos of the board. Full RTL is kept private to comply with the course's academic integrity policy; the case study covers the design and results.</p>
     </div>
     <div class="stackfig">
       <figure><img src="img/fpga_architecture.svg" alt="Block diagram: MicroBlaze and AXI interconnect, game register file, sprite renderer, HDMI output, USB keyboard, audio" loading="lazy" width="980" height="600"><figcaption>System architecture. Blue = designed or extended for this project; dashed = course or third-party.</figcaption></figure>
@@ -117,7 +118,7 @@
         <li>Two sorted maps of FIFO price levels plus an ID index. The README explains where this layout is slow: a cancel scans its price level (p50 822 ns*).</li>
         <li>The gateway rejects reused IDs, which would otherwise corrupt the engine's index. It journals each accepted order before acknowledging it, and replaying the journal on restart rebuilds an identical book, including time priority.</li>
       </ul>
-      <p class="note">* Measured on a 3.0 GHz Windows laptop; numbers vary across machines, and the README shows the comparison and the method. The gateway was built with AI assistance (Dec 2026).</p>
+      <p class="note">* December 2026 re-run on a Dell Inspiron 16 Plus (Windows, MinGW). Numbers vary a lot with toolchain and machine; the README shows both runs and the method.</p>
     </div>
     <div>
       <figure><img src="img/lob_structure.svg" alt="Diagram: bid and ask price-level maps, FIFO levels, and an order-id index" loading="lazy"><figcaption>Data layout, drawn from <code>include/lob/order_book.hpp</code></figcaption></figure>
@@ -136,7 +137,6 @@
         <li>Result: the strategy roughly matches buy-and-hold on risk-adjusted return and cuts drawdown. It does not beat buy-and-hold on SPY.</li>
         <li>28 pytest tests in CI, plus a research write-up.</li>
       </ul>
-      <p class="note">Walk-forward validation, the tests and CI were added with AI assistance (Claude Code).</p>
     </div>
     <figure><img src="img/walk_forward_spy.webp" alt="Walk-forward equity curve for SPY versus buy-and-hold" loading="lazy"><figcaption>Out-of-sample walk-forward equity vs buy-and-hold, SPY</figcaption></figure>
   </article>
@@ -152,7 +152,6 @@
         <li>Finding: fat-tailed daily returns barely change annual VaR once summed over 252 i.i.d. days. Resampling real SPY blocks does change it, because it keeps volatility clustering.</li>
         <li>17 pytest tests in CI; results regenerate from one config file.</li>
       </ul>
-      <p class="note">The tests, CI and README were added with AI assistance.</p>
     </div>
     <figure><img src="img/risk_scenarios.webp" alt="Box plot of final portfolio values across scenarios" loading="lazy"><figcaption>Final-value distribution by scenario</figcaption></figure>
   </article>
@@ -168,7 +167,7 @@
         <li>Validation, idempotent per-file transactions keyed by checksum, foreign keys and <code>CHECK</code> constraints. A re-run skips files it has already loaded.</li>
         <li>Queries use joins, CTEs and window functions. Indexes are justified with <code>EXPLAIN QUERY PLAN</code> and before/after timings.</li>
       </ul>
-      <p class="note">Descriptive analysis, not causal. Baseline built with AI assistance (Claude Code), Dec 2026. Not affiliated with the bike-share operator; the raw data isn't redistributed.</p>
+      <p class="note">Descriptive analysis, not causal. Not affiliated with the bike-share operator; the raw data isn't redistributed.</p>
     </div>
     <figure>
       <table>
@@ -195,10 +194,10 @@
 
 <section id="about">
   <h2>About</h2>
-  <p>B.S. Computer Engineering (Grainger College of Engineering) and B.S. Mathematics, Applied Mathematics concentration, with a minor in Business. GPA 3.72 · James Scholar · expected May 2028. U.S. citizen.</p>
+  <p>B.S. Computer Engineering (Grainger College of Engineering) and B.S. Mathematics, Applied Mathematics concentration, with a minor in Business. James Scholar · expected May 2028. U.S. citizen.</p>
   <p>Looking for Summer 2027 internships in software, systems, quantitative, data, AI/ML and embedded/FPGA roles, and part-time Spring 2027 work near Champaign or remote.</p>
 </section>
 </main>
-<footer><div class="wrap">Every number on this page comes from a test, benchmark or result file in the linked repositories. Each repository's README has a short "Development and attribution" section saying which parts I wrote and where AI tools helped.</div></footer>
+<footer><div class="wrap">Every number on this page comes from a test, benchmark or result file in the linked repositories. Each repository's README has a short "Development and attribution" section: where AI tools helped, I reviewed, tested and verified the result.</div></footer>
 </body>
 </html>
