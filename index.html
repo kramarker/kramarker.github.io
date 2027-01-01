@@ -2,202 +2,569 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mark Antar · Computer Engineering + Applied Math, UIUC</title>
-<meta name="description" content="Projects in FPGA/SoC design, C++ systems, quantitative research tooling and SQL data pipelines, with tests, measured results and limitations.">
-<meta property="og:title" content="Mark Antar · Projects">
-<meta property="og:description" content="FPGA arcade game on a MicroBlaze SoC, a C++ order-matching engine, quant research tools and a SQL data pipeline: what each does, how it was verified, and its limits.">
-<meta property="og:image" content="https://kramarker.github.io/img/fpga_battle.webp">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mark Antar · FPGA, C++ systems, quant &amp; data engineering</title>
+<meta name="description" content="Mark Antar, Computer Engineering + Applied Mathematics at UIUC. An FPGA arcade game on a MicroBlaze SoC, a C++20 order-matching engine, quant research tools and a SQL pipeline over 5.7M trips, each with verified results and limitations.">
+<meta name="theme-color" content="#f5f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111315" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://kramarker.github.io/">
 <meta property="og:type" content="website">
-<style>
-  :root{--bg:#fbfaf7;--fg:#1b1d21;--muted:#5d636e;--line:#e4e1d9;--accent:#1f5fae;--card:#ffffff;--chip:#eef2f8}
-  @media (prefers-color-scheme:dark){:root{--bg:#121417;--fg:#e9eaec;--muted:#a0a6b0;--line:#2a2e35;--accent:#7fb0ff;--card:#181b20;--chip:#1f2630}}
-  *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
-  code{font:13.5px ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--chip);padding:1px 4px;border-radius:4px}
-  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
-  header{padding:64px 0 32px;border-bottom:1px solid var(--line)}
-  h1{font-size:40px;line-height:1.15;margin:0 0 8px;letter-spacing:-.02em}
-  .sub{color:var(--muted);font-size:18px;margin:0 0 20px;max-width:700px}
-  .links{display:flex;gap:18px;flex-wrap:wrap;font-weight:500}
-  nav{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:2}
-  nav .wrap{display:flex;gap:22px;padding-top:10px;padding-bottom:10px;font-size:14px;overflow-x:auto;white-space:nowrap}
-  nav a{color:var(--muted)} nav a:hover{color:var(--fg)}
-  section{padding:48px 0;border-bottom:1px solid var(--line)}
-  h2{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:0 0 24px}
-  .proj{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start;padding-bottom:48px;margin-bottom:48px;border-bottom:1px dashed var(--line)}
-  .proj:last-child{margin-bottom:0;padding-bottom:0;border-bottom:0}
-  .proj>*{min-width:0}  /* let grid columns shrink below their content's min width on phones */
-  code{overflow-wrap:anywhere}
-  .proj h3{font-size:22px;margin:0 0 2px;letter-spacing:-.01em;line-height:1.3}
-  .plinks{display:flex;gap:14px;flex-wrap:wrap;font-size:14.5px;font-weight:500;margin:4px 0 6px}
-  .stack{color:var(--muted);font-size:14px;margin:0 0 12px}
-  .proj p{margin:0 0 12px}
-  .proj ul{margin:0 0 12px;padding-left:18px} .proj li{margin:3px 0}
-  .label{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:14px 0 4px;font-weight:600}
-  .note{font-size:13.5px;color:var(--muted);border-left:3px solid var(--line);padding:2px 0 2px 12px;margin:12px 0}
-  figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-  figure img{display:block;width:100%;height:auto}
-  figure.pixel img{image-rendering:pixelated}
-  figcaption{font-size:12.5px;color:var(--muted);padding:8px 12px;border-top:1px solid var(--line)}
-  .stackfig{display:grid;gap:10px}
-  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .kpis{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px}
-  .kpi{background:var(--chip);border-radius:8px;padding:5px 10px;font-size:13.5px}
-  .kpi b{font-variant-numeric:tabular-nums}
-  table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
-  th,td{text-align:left;padding:7px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-  th{color:var(--muted);font-weight:600;font-size:12.5px}
-  tr:last-child td{border-bottom:0}
-  td.num{text-align:right;white-space:nowrap}
-  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-  .skills div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
-  .skills h4{margin:0 0 6px;font-size:14px} .skills p{margin:0;color:var(--muted);font-size:14.5px}
-  footer{padding:32px 0 56px;color:var(--muted);font-size:14px}
-  @media (max-width:760px){.proj{grid-template-columns:1fr;gap:18px} h1{font-size:32px} header{padding:40px 0 24px} .wrap{padding:0 18px}}
-</style>
+<meta property="og:url" content="https://kramarker.github.io/">
+<meta property="og:title" content="Mark Antar · FPGA, C++ systems, quant & data engineering">
+<meta property="og:description" content="Computer Engineering + Applied Math at UIUC. An FPGA game that renders HDMI in real time, a C++ matching engine, quant research tools and a SQL pipeline, with verified results.">
+<meta property="og:image" content="https://kramarker.github.io/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mark Antar: a circuit-style diagram linking FPGA, Systems, Quant and Data projects">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<header>
+<a class="skip" href="#work">Skip to projects</a>
+
+<header class="topbar">
   <div class="wrap">
-    <h1>Mark Antar</h1>
-    <p class="sub">Computer Engineering + Applied Mathematics at the University of Illinois Urbana-Champaign (May 2028).
-      I build FPGA hardware in SystemVerilog, performance-focused C++ systems, and quantitative and data tools in Python and SQL.
-      Each project below says what I built, how it was verified, and where it falls short.</p>
-    <div class="links">
-      <a href="https://github.com/kramarker">GitHub</a>
-      <a href="https://www.linkedin.com/in/-markantar">LinkedIn</a>
-      <a href="mailto:markantar30@gmail.com">markantar30@gmail.com</a>
-    </div>
+    <a class="brand" href="#top" aria-label="Mark Antar, back to top">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="3" width="20" height="20" rx="4" fill="currentColor"/><g stroke="currentColor" stroke-width="1.5"><path d="M8 0v3M13 0v3M18 0v3M8 23v3M13 23v3M18 23v3M0 8h3M0 13h3M0 18h3M23 8h3M23 13h3M23 18h3"/></g><text x="13" y="17" text-anchor="middle" font-family="Plex Sans,system-ui,sans-serif" font-size="9" font-weight="600" fill="var(--paper)">MA</text></svg>
+      <span>Mark Antar</span>
+    </a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact" class="hide-sm">Contact</a>
+      <a class="gh" href="https://github.com/kramarker">GitHub</a>
+    </nav>
   </div>
 </header>
-<nav><div class="wrap"><a href="#fpga">FPGA</a><a href="#lob">Order book</a><a href="#backtester">Backtester</a><a href="#risk">Risk</a><a href="#sql">SQL</a><a href="#skills">Skills</a><a href="#about">About</a></div></nav>
 
-<main class="wrap">
-<section id="projects">
-  <h2>Selected projects</h2>
 
-  <article class="proj" id="fpga">
+<main id="top">
+<!-- ================================================================ HERO -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
     <div>
-      <h3>Neon Invaders: FPGA arcade game on a MicroBlaze SoC</h3>
-      <div class="plinks"><a href="https://github.com/kramarker/neon-invaders-fpga">Case study</a><a href="https://github.com/kramarker/neon-invaders-fpga/blob/main/docs/register-map.md">Register map</a></div>
-      <p class="stack">SystemVerilog · C · MicroBlaze · AXI4-Lite · Vivado / Vitis · Spartan-7 (ECE 385 final project)</p>
-      <p>A 12-wave arcade shooter. Game logic runs in C on a MicroBlaze soft processor and drives a custom SystemVerilog renderer through 48 memory-mapped AXI registers. The renderer draws 640×480 HDMI at 60 Hz with no framebuffer.</p>
-      <div class="kpis"><span class="kpi">demonstrated on the board</span><span class="kpi">timing met at <b>100 MHz</b>, 0 failing endpoints</span><span class="kpi"><b>168</b> host logic checks</span><span class="kpi"><b>111</b>-check AXI testbench</span></div>
-      <div class="label">My part</div>
-      <p>The hardware/software partition, the register interface (a COMMIT register plus a shadow copy at vertical blank, so each frame is drawn from consistent state), the first playable game, the original sprite renderer, and board integration and testing. Later graphics, audio and gameplay extensions were AI-assisted (Claude Code). Course-provided and third-party blocks are marked in the case study.</p>
-      <div class="label">Results</div>
-      <ul>
-        <li>Shown on the Urbana board: gameplay, HDMI video, USB keyboard input, the seven-segment score display and audio.</li>
-        <li>Post-route timing met at 100 MHz (system clock) and 25 MHz (pixel clock). Self-checking xsim testbenches for the registers, renderer and audio, plus host tests that run the same <code>game.c</code> as the firmware.</li>
-      </ul>
-      <div class="label">Key design constraint</div>
-      <p>A 640×480 framebuffer would need 3.69 Mbit, against about 2.7 Mbit of block RAM. So the renderer computes every pixel on the fly from game state, about 18.4 M pixels/s, or five CPU cycles per pixel.</p>
-      <p class="note">The images are RTL-simulation output, not photos of the board. Full RTL is kept private to comply with the course's academic integrity policy; the case study covers the design and results.</p>
-    </div>
-    <div class="stackfig">
-      <figure><img src="img/fpga_architecture.svg" alt="Block diagram: MicroBlaze and AXI interconnect, game register file, sprite renderer, HDMI output, USB keyboard, audio" loading="lazy" width="980" height="600"><figcaption>System architecture. Blue = designed or extended for this project; dashed = course or third-party.</figcaption></figure>
-      <div class="gallery">
-        <figure class="pixel"><img src="img/fpga_battle.webp" alt="Simulated frame: wave 3 battle" loading="lazy"><figcaption>Wave 3 (xsim)</figcaption></figure>
-        <figure class="pixel"><img src="img/fpga_boss.webp" alt="Simulated frame: boss fight" loading="lazy"><figcaption>Boss fight (xsim)</figcaption></figure>
+      <p class="eyebrow"><span>UIUC</span><span>Computer Engineering + Applied Math</span><span>Class of 2028</span></p>
+      <h1 id="hero-title">Mark Antar</h1>
+      <p class="lede">I build systems across the stack: <strong>SystemVerilog that renders HDMI video in real time</strong>, a <strong>C++ order-matching engine</strong>, <strong>quantitative research tools</strong>, and <strong>SQL pipelines over millions of rows</strong>. Each one is tested and measured, and its limits are written down.</p>
+      <p class="seeking">Seeking Summer 2027 internships in software, systems, quant, data and embedded engineering.</p>
+      <div class="cta">
+        <a class="btn primary" href="#work">Explore the work <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn" href="https://github.com/kramarker"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/-markantar"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M0 1.15C0 .52.52 0 1.18 0h13.64C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.18 1.15H1.18C.52 16 0 15.48 0 14.85zm4.94 12.24V6.17H2.54v7.22zM3.74 5.18c.84 0 1.36-.55 1.36-1.25-.02-.71-.52-1.25-1.34-1.25S2.4 3.22 2.4 3.93c0 .7.52 1.25 1.33 1.25zm4.9 8.21V9.36c0-.22.02-.43.08-.58.17-.43.57-.88 1.23-.88.87 0 1.22.66 1.22 1.63v3.86h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.19V6.17H6.24c.03.68 0 7.22 0 7.22z"/></svg>LinkedIn</a>
+        <a class="btn" href="mailto:markantar30@gmail.com"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5h13v9h-13zM1.8 3.8 8 9l6.2-5.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Email</a>
       </div>
     </div>
-  </article>
 
-  <article class="proj" id="lob">
-    <div>
-      <h3>Limit order book matching engine + order gateway</h3>
-      <div class="plinks"><a href="https://github.com/kramarker/lob-engine">Code</a><a href="https://github.com/kramarker/lob-engine/blob/main/docs/GATEWAY.md">Gateway design</a></div>
-      <p class="stack">C++20 · CMake · GoogleTest · Google Benchmark · GitHub Actions (ASan/UBSan)</p>
-      <p>A matching engine with price-time priority, integer-tick prices, partial fills, cancels, market orders and GTC / IOC / FOK time-in-force. An order-entry gateway puts it behind a validated text protocol with a write-ahead journal.</p>
-      <div class="kpis"><span class="kpi"><b>40</b> unit tests + CLI transcript test under sanitizers</span><span class="kpi">insert p50 <b>108 ns</b>*</span><span class="kpi">mixed workload <b>~3.2 M</b> ops/s*</span></div>
-      <div class="label">How it works</div>
-      <ul>
-        <li>Two sorted maps of FIFO price levels plus an ID index. The README explains where this layout is slow: a cancel scans its price level (p50 822 ns*).</li>
-        <li>The gateway rejects reused IDs, which would otherwise corrupt the engine's index. It journals each accepted order before acknowledging it, and replaying the journal on restart rebuilds an identical book, including time priority.</li>
-      </ul>
-      <p class="note">* December 2026 re-run on a Dell Inspiron 16 Plus (Windows, MinGW). Numbers vary a lot with toolchain and machine; the README shows both runs and the method.</p>
-    </div>
-    <div>
-      <figure><img src="img/lob_structure.svg" alt="Diagram: bid and ask price-level maps, FIFO levels, and an order-id index" loading="lazy"><figcaption>Data layout, drawn from <code>include/lob/order_book.hpp</code></figcaption></figure>
-    </div>
-  </article>
+    <div class="schematic">
+      <svg viewBox="0 0 600 440" role="group" aria-labelledby="sch-title">
+        <title id="sch-title">Project map: four components wired to a central chip. Select one to jump to that project.</title>
+        <path class="sch-trace" d="M300 170V34" aria-hidden="true"/>
+        <circle class="sch-pad" cx="300" cy="28" r="6" aria-hidden="true"/>
+        <text class="sch-net" x="310" y="32" aria-hidden="true">CLK</text>
+        <path class="sch-trace" d="M300 270v136" aria-hidden="true"/>
+        <circle class="sch-pad" cx="300" cy="412" r="6" aria-hidden="true"/>
+        <text class="sch-net" x="310" y="416" aria-hidden="true">I/O</text>
 
-  <article class="proj" id="backtester">
-    <div>
-      <h3>Strategy backtester with walk-forward validation</h3>
-      <div class="plinks"><a href="https://github.com/kramarker/quant-trading-backtester">Code</a></div>
-      <p class="stack">Python · pandas · NumPy · matplotlib · pytest</p>
-      <p>Backtests MA-crossover, RSI and Bollinger strategies on SPY, QQQ and AAPL. Trades execute the next day (no look-ahead) with 0.1% transaction costs.</p>
-      <div class="kpis"><span class="kpi"><b>11</b> walk-forward folds</span><span class="kpi">SPY out-of-sample Sharpe <b>1.38</b> vs buy-and-hold <b>1.43</b></span><span class="kpi">max drawdown <b>−10.2%</b> vs <b>−18.8%</b></span></div>
-      <ul>
-        <li>Parameters are chosen on training data only. The "best" SPY window pair changed 6 times across 11 folds, so a single-split optimum is unstable.</li>
-        <li>Result: the strategy roughly matches buy-and-hold on risk-adjusted return and cuts drawdown. It does not beat buy-and-hold on SPY.</li>
-        <li>28 pytest tests in CI, plus a research write-up.</li>
-      </ul>
-    </div>
-    <figure><img src="img/walk_forward_spy.webp" alt="Walk-forward equity curve for SPY versus buy-and-hold" loading="lazy"><figcaption>Out-of-sample walk-forward equity vs buy-and-hold, SPY</figcaption></figure>
-  </article>
+        <a class="node" href="#fpga" data-readout="U1 FPGA · Neon Invaders|Timing met at 100 MHz, 0 of 20,345 endpoints failing · shown on the board">
+          <path id="t1" class="sch-trace" d="M250 196H168L150 178V130"/>
+          <text class="sch-net" x="176" y="190">AXI4-LITE</text>
+          <rect class="sch-chip" x="30" y="30" width="200" height="100" rx="6"/>
+          <text class="sch-ref" x="44" y="50">U1 · FPGA</text>
+          <text class="sch-name" x="44" y="80">Neon Invaders</text>
+          <text class="sch-sub" x="44" y="100">SystemVerilog · MicroBlaze</text>
+          <g class="sch-glyph" transform="translate(186 40) scale(.75)"><path d="M0 22h8V6h10v16h10V6h10"/><path d="M0 30h48" stroke-dasharray="2 3"/></g>
+          <circle class="sch-pulse" r="3.5"><animateMotion dur="2.6s" repeatCount="indefinite" begin="0s"><mpath href="#t1"/></animateMotion></circle>
+        </a>
+        <a class="node" href="#lob" data-readout="U2 SYSTEMS · lob-engine|C++20 matching engine · 41 tests under ASan/UBSan in CI">
+          <path id="t2" class="sch-trace" d="M350 196H432L450 178V130"/>
+          <text class="sch-net" x="366" y="190">ORDERS</text>
+          <rect class="sch-chip" x="370" y="30" width="200" height="100" rx="6"/>
+          <text class="sch-ref" x="384" y="50">U2 · SYSTEMS</text>
+          <text class="sch-name" x="384" y="80">lob-engine</text>
+          <text class="sch-sub" x="384" y="100">C++20 · order gateway</text>
+          <g class="sch-glyph" transform="translate(528 40) scale(.8)"><path class="s" d="M0 4h26M0 11h18"/><path class="b" d="M0 22h22M0 29h30"/></g>
+          <circle class="sch-pulse" r="3.5"><animateMotion dur="2.6s" repeatCount="indefinite" begin="0.65s"><mpath href="#t2"/></animateMotion></circle>
+        </a>
+        <a class="node" href="#quant" data-readout="U3 QUANT · backtester + risk simulator|Walk-forward: SPY max drawdown −10.2% vs −18.8% buy-and-hold">
+          <path id="t3" class="sch-trace" d="M250 244H168L150 262V310"/>
+          <text class="sch-net" x="176" y="258">RETURNS</text>
+          <rect class="sch-chip" x="30" y="310" width="200" height="100" rx="6"/>
+          <text class="sch-ref" x="44" y="330">U3 · QUANT</text>
+          <text class="sch-name" x="44" y="360">Backtest + Risk</text>
+          <text class="sch-sub" x="44" y="380">Python · Monte Carlo</text>
+          <g class="sch-glyph" transform="translate(186 320) scale(.8)"><path d="M0 26l8-6 7 3 8-12 7 4 10-11"/></g>
+          <circle class="sch-pulse" r="3.5"><animateMotion dur="2.6s" repeatCount="indefinite" begin="1.3s"><mpath href="#t3"/></animateMotion></circle>
+        </a>
+        <a class="node" href="#data" data-readout="U4 DATA · chicago-bikeshare-sql|5,682,196 rows validated, 2.39% rejected · index: 4,281 ms → 3.7 ms">
+          <path id="t4" class="sch-trace" d="M350 244H432L450 262V310"/>
+          <text class="sch-net" x="366" y="258">ROWS</text>
+          <rect class="sch-chip" x="370" y="310" width="200" height="100" rx="6"/>
+          <text class="sch-ref" x="384" y="330">U4 · DATA</text>
+          <text class="sch-name" x="384" y="360">Bike-share SQL</text>
+          <text class="sch-sub" x="384" y="380">SQLite · 5.7M trips</text>
+          <g class="sch-glyph" transform="translate(530 320) scale(.72)"><rect x="0" y="0" width="34" height="28" rx="2"/><path d="M0 9h34M0 18h34M12 0v28"/></g>
+          <circle class="sch-pulse" r="3.5"><animateMotion dur="2.6s" repeatCount="indefinite" begin="1.95s"><mpath href="#t4"/></animateMotion></circle>
+        </a>
 
-  <article class="proj" id="risk">
-    <div>
-      <h3>Monte Carlo portfolio risk simulator</h3>
-      <div class="plinks"><a href="https://github.com/kramarker/quant-risk-simulator">Code</a></div>
-      <p class="stack">Python · NumPy · pandas · SciPy · pytest</p>
-      <p>Compares one-year VaR, CVaR and drawdown distributions under four return models: Gaussian, Student-t (df = 5, variance-matched), stressed volatility, and a 5-day SPY block bootstrap. Each scenario runs 5,000 paths × 252 days.</p>
-      <div class="kpis"><span class="kpi">1% VaR Gaussian <b>−20.9%</b></span><span class="kpi">Student-t <b>−20.7%</b></span><span class="kpi">bootstrap <b>−23.7%</b></span></div>
-      <ul>
-        <li>Finding: fat-tailed daily returns barely change annual VaR once summed over 252 i.i.d. days. Resampling real SPY blocks does change it, because it keeps volatility clustering.</li>
-        <li>17 pytest tests in CI; results regenerate from one config file.</li>
-      </ul>
+        <g aria-hidden="true">
+          <g class="sch-pin">
+            <path d="M262 170v-8M278 170v-8M322 170v-8M338 170v-8M262 270v8M278 270v8M322 270v8M338 270v8M250 184h-8M250 208h-8M250 232h-8M250 256h-8M350 184h8M350 208h8M350 232h8M350 256h8"/>
+          </g>
+          <rect class="sch-core" x="250" y="170" width="100" height="100" rx="8"/>
+          <circle cx="262" cy="182" r="3" fill="var(--paper)" opacity=".6"/>
+          <text class="sch-core-t" x="300" y="231" text-anchor="middle">MA</text>
+        </g>
+      </svg>
+      <div class="readout" aria-live="polite"><span class="rk">&gt;</span><span id="readout-text">Hover or tab to a component to probe it; select it to open the project.</span></div>
     </div>
-    <figure><img src="img/risk_scenarios.webp" alt="Box plot of final portfolio values across scenarios" loading="lazy"><figcaption>Final-value distribution by scenario</figcaption></figure>
-  </article>
-
-  <article class="proj" id="sql">
-    <div>
-      <h3>Chicago bike-share + weather SQL pipeline</h3>
-      <div class="plinks"><a href="https://github.com/kramarker/chicago-bikeshare-sql">Code</a><a href="https://github.com/kramarker/chicago-bikeshare-sql/blob/main/results/REPORT.md">Results</a><a href="https://github.com/kramarker/chicago-bikeshare-sql/blob/main/docs/DESIGN.md">Design</a></div>
-      <p class="stack">SQL (SQLite) · Python standard library · pytest</p>
-      <p>Loads 5.7 M public 2024 bike-share trips and NOAA daily weather into a normalized schema, then answers questions about weather, commuting, station imbalance and trip length in plain SQL.</p>
-      <div class="kpis"><span class="kpi"><b>2.39%</b> of rows rejected, each with a reason</span><span class="kpi">index: <b>4.3 s → 3.7 ms</b></span><span class="kpi"><b>34</b> tests</span></div>
-      <ul>
-        <li>Validation, idempotent per-file transactions keyed by checksum, foreign keys and <code>CHECK</code> constraints. A re-run skips files it has already loaded.</li>
-        <li>Queries use joins, CTEs and window functions. Indexes are justified with <code>EXPLAIN QUERY PLAN</code> and before/after timings.</li>
-      </ul>
-      <p class="note">Descriptive analysis, not causal. Not affiliated with the bike-share operator; the raw data isn't redistributed.</p>
-    </div>
-    <figure>
-      <table>
-        <tr><th>Question (Jan–Nov 2024)</th><th>Answer</th></tr>
-        <tr><td>Rain ≥ 5 mm vs a dry day, same month</td><td>members 0.87×, casual 0.81× the rides</td></tr>
-        <tr><td>Avg daily rides by high temperature</td><td>2,262 below 0 °C · 24,747 at 28 °C or more</td></tr>
-        <tr><td>Weekday rides in commute hours</td><td>members 45% · casual 37%</td></tr>
-        <tr><td>Median trip, classic bike</td><td>members 9.3 min · casual 16.2 min</td></tr>
-        <tr><td>Busiest route</td><td>a lakefront round trip, 92% casual</td></tr>
-      </table>
-      <figcaption>From <code>results/REPORT.md</code>, generated by <code>python -m bikeshare report</code></figcaption>
-    </figure>
-  </article>
-</section>
-
-<section id="skills">
-  <h2>Skills</h2>
-  <div class="skills">
-    <div><h4>Languages</h4><p>C++20, Python, C, SystemVerilog · SQL (basic) · MATLAB (basic)</p></div>
-    <div><h4>Tools</h4><p>CMake, GoogleTest, Google Benchmark, pytest, GitHub Actions, Git, Vivado / Vitis, xsim, SQLite</p></div>
-    <div><h4>Areas</h4><p>Data structures and performance, SoC / AXI hardware design, backtesting and risk modeling, data validation and testing</p></div>
   </div>
 </section>
 
-<section id="about">
-  <h2>About</h2>
-  <p>B.S. Computer Engineering (Grainger College of Engineering) and B.S. Mathematics, Applied Mathematics concentration, with a minor in Business. James Scholar · expected May 2028. U.S. citizen.</p>
-  <p>Looking for Summer 2027 internships in software, systems, quantitative, data, AI/ML and embedded/FPGA roles, and part-time Spring 2027 work near Champaign or remote.</p>
+<!-- ================================================================ WORK -->
+<section id="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">Selected work</p>
+        <h2 id="work-title">Five projects, four domains</h2>
+        <p>Each project lists the problem, my part, the key design decisions, what was measured, and what it doesn't do.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter projects by domain">
+        <button class="chip" aria-pressed="true" data-filter="all">All</button>
+        <button class="chip" aria-pressed="false" data-filter="fpga">FPGA</button>
+        <button class="chip" aria-pressed="false" data-filter="systems">Systems</button>
+        <button class="chip" aria-pressed="false" data-filter="quant">Quant</button>
+        <button class="chip" aria-pressed="false" data-filter="data">Data</button>
+      </div>
+    </div>
+
+    <table class="index" aria-label="Project index">
+      <thead><tr><th>Ref</th><th>Project</th><th class="stack-col">Stack</th><th>Verified result</th></tr></thead>
+      <tbody>
+        <tr data-domain="fpga" data-go="fpga"><td>U1</td><td><a class="pn" href="#fpga">Neon Invaders</a></td><td class="stack-col">SystemVerilog, C, MicroBlaze</td><td class="res">Demonstrated on the Urbana board; timing met at 100 MHz</td></tr>
+        <tr data-domain="systems" data-go="lob"><td>U2</td><td><a class="pn" href="#lob">lob-engine</a></td><td class="stack-col">C++20, CMake, GoogleTest</td><td class="res">41 tests under ASan/UBSan; journal replay rebuilds an identical book</td></tr>
+        <tr data-domain="quant" data-go="backtester"><td>U3a</td><td><a class="pn" href="#backtester">quant-trading-backtester</a></td><td class="stack-col">Python, pandas, pytest</td><td class="res">SPY out-of-sample max drawdown −10.2% vs −18.8% buy-and-hold</td></tr>
+        <tr data-domain="quant" data-go="risk"><td>U3b</td><td><a class="pn" href="#risk">quant-risk-simulator</a></td><td class="stack-col">Python, NumPy, SciPy</td><td class="res">1% VaR −20.9% Gaussian vs −23.6% block bootstrap</td></tr>
+        <tr data-domain="data" data-go="data"><td>U4</td><td><a class="pn" href="#data">chicago-bikeshare-sql</a></td><td class="stack-col">SQL (SQLite), Python</td><td class="res">5.68M rows validated; composite index 4,281 ms → 3.7 ms</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ============================== U1 FPGA -->
+    <article class="chapter reveal" id="fpga" data-domain="fpga" aria-labelledby="fpga-title">
+      <div class="ch-head">
+        <span class="ref" aria-hidden="true">U1</span>
+        <div>
+          <p class="ch-meta">FPGA / embedded · ECE 385 final project · Fall 2026</p>
+          <h3 id="fpga-title">Neon Invaders: a hardware/software arcade game on an FPGA</h3>
+          <p class="sum">A 12-wave arcade shooter on a Spartan-7 board. A MicroBlaze soft processor runs the game in C, and a custom SystemVerilog renderer draws 640×480 HDMI at 60 Hz without a framebuffer.</p>
+        </div>
+        <div class="ch-links">
+          <a href="https://github.com/kramarker/neon-invaders-fpga">Case study <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10 10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="https://github.com/kramarker/neon-invaders-fpga/blob/main/docs/register-map.md">Register map</a>
+        </div>
+      </div>
+      <div class="ch-body">
+        <div class="sheet">
+          <dl>
+            <div class="row"><dt>Problem</dt><dd>640 × 480 × 60 Hz is about 18.4 M pixels/s, roughly five CPU cycles per pixel at 100 MHz. A framebuffer (3.69 Mbit) won't fit in the ~2.7 Mbit of block RAM.</dd></div>
+            <div class="row"><dt>My part</dt><dd>The architecture and hardware/software partition, the AXI register interface with atomic frame updates, the first playable <code>game.c</code>, the original sprite renderer, and the board integration. Later graphics, audio and gameplay extensions were AI-assisted. Course-provided and third-party blocks are marked below.</dd></div>
+            <div class="row"><dt>Decisions</dt><dd><ol><li><strong>Race the beam.</strong> Hardware computes every pixel from game state as the screen is scanned; the CPU only updates positions and flags once per frame.</li><li><strong>COMMIT + shadow copy.</strong> The CPU writes at 100 MHz and the renderer reads at 25 MHz. Registers are copied once per frame at vertical blank, so no frame is drawn from half-written state.</li></ol></dd></div>
+            <div class="row verified"><dt>Verified</dt><dd><ul class="stats"><li>Shown on the <b>Urbana board</b></li><li>Timing met, <b>0 / 20,345</b> failing</li><li><b>168</b> host checks</li><li><b>111</b>-check AXI testbench</li></ul></dd></div>
+            <div class="row"><dt>Limits</dt><dd>Full RTL stays private under the course's academic integrity policy. No board recording is published; the frames here are simulation output.</dd></div>
+          </dl>
+        </div>
+
+        <div class="panel" data-tabs>
+          <div class="panel-head">
+            <span class="panel-title">Instrument · U1</span>
+            <div class="tabs" role="tablist" aria-label="FPGA views">
+              <button class="tab" role="tab" aria-selected="true" aria-controls="fpga-path" id="tab-fpga-path">Signal path</button>
+              <button class="tab" role="tab" aria-selected="false" aria-controls="fpga-frames" id="tab-fpga-frames" tabindex="-1">Frames</button>
+              <button class="tab" role="tab" aria-selected="false" aria-controls="fpga-res" id="tab-fpga-res" tabindex="-1">Resources</button>
+            </div>
+          </div>
+          <div class="panel-body" role="tabpanel" id="fpga-path" aria-labelledby="tab-fpga-path">
+            <div class="legend" aria-label="Legend: who built each block">
+              <span><i></i>My design</span><span><i class="ext"></i>Mine, later extended (AI-assisted)</span><span><i class="ai"></i>AI-assisted</span><span><i class="course"></i>Course / third-party</span>
+            </div>
+            <div class="path" role="group" aria-label="Signal path, from input to HDMI. Select a block for details.">
+              <span class="flow" aria-hidden="true"></span>
+              <button class="blk course" type="button" data-blk="usb" aria-pressed="false">USB keyboard<small>MAX3421E</small></button>
+              <button class="blk ext" type="button" data-blk="cpu" aria-pressed="true">MicroBlaze<small>game.c</small></button>
+              <button class="blk ext" type="button" data-blk="axi" aria-pressed="false">AXI4-Lite<small>0x44A00000</small></button>
+              <button class="blk" type="button" data-blk="commit" aria-pressed="false">COMMIT<small>shadow copy</small></button>
+              <button class="blk ext" type="button" data-blk="render" aria-pressed="false">Sprite renderer<small>25 MHz</small></button>
+              <button class="blk ai" type="button" data-blk="bg" aria-pressed="false">Backdrops + audio<small>13 themes · synth</small></button>
+              <button class="blk course" type="button" data-blk="hdmi" aria-pressed="false">HDMI TX<small>640×480 @ 60</small></button>
+            </div>
+            <div class="blk-detail" id="blk-detail" aria-live="polite">
+              <h4>MicroBlaze · game.c</h4>
+              <p class="prov">My first playable version · later extended (AI-assisted) · Xilinx MicroBlaze IP</p>
+              <p>A soft processor at 100 MHz runs the whole game in C. The main loop polls the renderer's frame counter, runs one <code>game_step()</code> per video frame, packs the state into registers and writes them with <code>Xil_Out32</code>.</p>
+              <p><code>game.c</code> includes only the register header, so the same file compiles on a PC for the 168 host-side checks.</p>
+            </div>
+          </div>
+          <div class="panel-body" role="tabpanel" id="fpga-frames" aria-labelledby="tab-fpga-frames" hidden>
+            <div class="viewer">
+              <div class="screen">
+                <img id="frame-img" src="img/frames/sim_wave3_battle.png" width="640" height="480" alt="Simulated frame: wave 3 battle with the alien formation, shields and the player ship" loading="lazy" decoding="async">
+                <span class="badge"><i></i>RTL simulation · xsim</span>
+                <button class="nav prev" type="button" aria-label="Previous frame">‹</button>
+                <button class="nav next" type="button" aria-label="Next frame">›</button>
+              </div>
+              <div class="cap"><span id="frame-cap"><b>Wave 3 battle</b>: a real game state from <code>game.c</code>, rendered by the RTL.</span><span class="mono" id="frame-n">2 / 6</span></div>
+              <div class="thumbs" role="group" aria-label="Choose a frame">
+                <button type="button" data-i="0" aria-label="Title screen"><img src="img/frames/sim_title.png" alt="" loading="lazy" width="640" height="480"></button>
+                <button type="button" data-i="1" aria-label="Wave 3 battle" aria-current="true"><img src="img/frames/sim_wave3_battle.png" alt="" loading="lazy" width="640" height="480"></button>
+                <button type="button" data-i="2" aria-label="Boss 2 beam attack"><img src="img/frames/sim_boss2_beam.png" alt="" loading="lazy" width="640" height="480"></button>
+                <button type="button" data-i="3" aria-label="Wave 7"><img src="img/frames/sim_wave7.png" alt="" loading="lazy" width="640" height="480"></button>
+                <button type="button" data-i="4" aria-label="Final boss"><img src="img/frames/sim_boss3.png" alt="" loading="lazy" width="640" height="480"></button>
+                <button type="button" data-i="5" aria-label="Pause menu"><img src="img/frames/sim_pause.png" alt="" loading="lazy" width="640" height="480"></button>
+              </div>
+            </div>
+            <p class="note">These frames come from Vivado xsim: real game states from the actual <code>game.c</code>, drawn pixel by pixel by the SystemVerilog renderer and text layer. They are not photos of the monitor. The release build was demonstrated live on the Urbana board; no recording is published.</p>
+          </div>
+          <div class="panel-body" role="tabpanel" id="fpga-res" aria-labelledby="tab-fpga-res" hidden>
+            <div class="meters" role="list" aria-label="FPGA utilization on the xc7s50">
+              <div class="meter" role="listitem"><span class="k">LUT</span><span class="track"><span class="bar" style="width:35.8%"></span></span><span class="v">35.8%</span></div>
+              <div class="meter" role="listitem"><span class="k">FF</span><span class="track"><span class="bar" style="width:10.3%"></span></span><span class="v">10.3%</span></div>
+              <div class="meter" role="listitem"><span class="k">BRAM</span><span class="track"><span class="bar" style="width:46.7%"></span></span><span class="v">46.7%</span></div>
+              <div class="meter" role="listitem"><span class="k">DSP</span><span class="track"><span class="bar" style="width:14.2%"></span></span><span class="v">14.2%</span></div>
+            </div>
+            <table class="spec">
+              <tr><td>Device</td><td>AMD/Xilinx Spartan-7 xc7s50 (RealDigital Urbana)</td></tr>
+              <tr><td>Clocks</td><td>100 MHz system · 25 MHz pixel</td></tr>
+              <tr><td>Post-route timing</td><td>All constraints met: WNS +0.329 ns, WHS +0.028 ns, 0 / 20,345 failing endpoints</td></tr>
+              <tr><td>Simulation</td><td>AXI register bench 111 checks · renderer scenes · audio 9 checks · 10 game-state frames</td></tr>
+              <tr><td>Bugs caught in sim</td><td>A 10-bit overflow in the warp-ring math (stray diagonals) and overlapping HUD labels, both fixed before the board run</td></tr>
+            </table>
+            <p class="note">From the Vivado utilization and timing reports and the simulation logs.</p>
+          </div>
+        </div>
+      </div>
+      <details class="deep">
+        <summary>Technical deep dive: the register interface</summary>
+        <div class="deep-body">
+          <p>Everything on screen lives behind one AXI4-Lite address range at <code>0x44A00000</code>: the text VRAM, the palette and 48 game registers. I extended my Lab 7.2 HDMI text-controller IP instead of adding a new peripheral, so its working slave, VRAM, frame counter and HDMI path came for free.</p>
+          <h4>Why COMMIT exists</h4>
+          <p>The C loop writes dozens of registers per frame. If the renderer sampled them mid-update, one frame could mix old and new positions, so a sprite might tear or an alien killed this frame might still be drawn. Writing COMMIT last arms a copy; at the start of vertical blanking the pixel domain snapshots all 48 registers and draws the next frame only from that snapshot. The 25 MHz pixel clock is derived from the AXI clock, so the copy is a timed path between related clocks, not an asynchronous crossing.</p>
+          <pre>game_step(&amp;state);        // once per video frame
+pack_and_write(&amp;state);   // 48 × Xil_Out32(...)
+Xil_Out32(SI_COMMIT, 1);  // written last → copied at vblank</pre>
+          <h4>One bitmask, two consumers</h4>
+          <p>The 55-alien formation is a 64-bit occupancy mask. The game clears a bit on a hit; the renderer reads the same bits, so a destroyed alien disappears on the next frame with no other bookkeeping.</p>
+        </div>
+      </details>
+    </article>
+
+    <!-- ============================== U2 lob-engine -->
+    <article class="chapter reveal" id="lob" data-domain="systems" aria-labelledby="lob-title">
+      <div class="ch-head">
+        <span class="ref" aria-hidden="true">U2</span>
+        <div>
+          <p class="ch-meta">C++ systems · low-latency data structures</p>
+          <h3 id="lob-title">lob-engine: a limit order book matching engine in C++20</h3>
+          <p class="sum">Matches buy and sell orders by price-time priority with integer-tick prices, partial fills, cancels, market orders and GTC / IOC / FOK. An order-entry gateway adds a validated text protocol and a write-ahead journal.</p>
+        </div>
+        <div class="ch-links">
+          <a href="https://github.com/kramarker/lob-engine">Code <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10 10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="https://github.com/kramarker/lob-engine/blob/main/docs/GATEWAY.md">Gateway design</a>
+        </div>
+      </div>
+      <div class="ch-body">
+        <div class="sheet">
+          <dl>
+            <div class="row"><dt>Problem</dt><dd>A matching engine has to be exactly right (priority, partial fills, all-or-nothing FOK) and fast enough that data-structure choices show up in nanoseconds.</dd></div>
+            <div class="row"><dt>My part</dt><dd>I designed and wrote the matching engine, its core tests and the benchmark harnesses. The December 2026 order-entry gateway was AI-assisted; I reviewed, tested and verified it.</dd></div>
+            <div class="row"><dt>Decisions</dt><dd><ol><li><strong>Sorted maps of FIFO levels plus an ID index.</strong> The best price is always <code>begin()</code> and a cancel finds its order in O(1). The in-level scan is the measured weak spot.</li><li><strong>Journal before acknowledging.</strong> Matching is deterministic, so replaying the journal rebuilds an identical book, time priority included.</li></ol></dd></div>
+            <div class="row verified"><dt>Verified</dt><dd><ul class="stats"><li><b>41</b> tests under ASan/UBSan in CI</li><li>Insert p50 <b>36 ns</b></li><li>Cancel p50 <b>159 ns</b></li></ul><span class="note" style="display:block;margin-top:6px">Linux, one laptop core. The same laptop under Windows/MinGW gives a cancel p50 of 822 ns: with a node per order, allocator speed dominates.</span></dd></div>
+            <div class="row"><dt>Limits</dt><dd>The core doesn't reject duplicate IDs; only the gateway does. It's single-threaded, the gateway reads stdin, and the journal has no fsync or compaction.</dd></div>
+          </dl>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><span class="panel-title">Instrument · U2 · order book</span><span class="badge warn"><i></i>Illustrative demo</span></div>
+          <div class="panel-body">
+            <p class="demo-flag"><span><b>Browser demo, not the C++ engine.</b> A small JavaScript re-implementation of the same matching rules. The log uses the gateway's real response format.</span></p>
+            <div class="ob" id="ob">
+              <div>
+                <div class="ladder" id="ladder" aria-label="Order book ladder. Select a resting order to cancel it.">
+                  <noscript><div style="padding:12px;font-size:13px">The interactive order book needs JavaScript. An example gateway session:<pre style="white-space:pre-wrap">NEW 1 SELL LIMIT GTC 101 5   → ACK 1 RESTING 5
+NEW 2 SELL LIMIT GTC 102 5   → ACK 2 RESTING 5
+NEW 3 BUY LIMIT GTC 102 7    → FILL 3 1 101 5 · FILL 3 2 102 2 · ACK 3 FILLED</pre></div></noscript>
+                </div>
+                <p class="note">Orange = asks (sell), blue = bids (buy). Orders queue left to right in time priority. Select a resting order to cancel it.</p>
+              </div>
+              <div>
+                <div class="presets" role="group" aria-label="Example scenarios">
+                  <button class="chip" type="button" data-preset="fifo">Time priority</button>
+                  <button class="chip" type="button" data-preset="sweep">Sweep + rest</button>
+                  <button class="chip" type="button" data-preset="fok">Fill-or-kill</button>
+                  <button class="chip" type="button" data-preset="reset">Reset</button>
+                </div>
+                <form class="ob-form" id="ob-form" novalidate>
+                  <div class="full"><span class="sr-only" id="side-l">Side</span><div class="seg" role="group" aria-labelledby="side-l"><button type="button" class="buy" data-side="BUY" aria-pressed="true">Buy</button><button type="button" class="sell" data-side="SELL" aria-pressed="false">Sell</button></div></div>
+                  <label>Type<select id="ob-type"><option>LIMIT</option><option>MARKET</option></select></label>
+                  <label>Time in force<select id="ob-tif"><option>GTC</option><option>IOC</option><option>FOK</option></select></label>
+                  <label>Price (ticks)<input id="ob-px" type="number" inputmode="numeric" min="1" max="999" step="1" value="101"></label>
+                  <label>Quantity<input id="ob-qty" type="number" inputmode="numeric" min="1" max="999" step="1" value="6"></label>
+                  <button class="btn primary full" type="submit" style="justify-content:center">Submit order</button>
+                </form>
+                <ol class="log" id="ob-log" aria-live="polite" aria-label="Gateway log"></ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <details class="deep">
+        <summary>Technical deep dive: gateway, journal and recovery</summary>
+        <div class="deep-body">
+          <p>The gateway separates <strong>parsing</strong> (a pure function of one line: shape, keywords, number ranges) from <strong>validation</strong> that needs state (has this ID ever been used? is it resting?). Journaled lines replay through exactly the same path as live input.</p>
+          <pre>&gt; NEW 3 BUY LIMIT GTC 102 7
+FILL 3 1 101 5
+FILL 3 2 102 2
+ACK 3 FILLED
+&gt; NEW 3 BUY LIMIT GTC 99 1
+REJECT 3 DUPLICATE_ID</pre>
+          <h4>Crash safety</h4>
+          <ul>
+            <li>An accepted <code>NEW</code> is appended and flushed <em>before</em> any fill is reported, so a client never sees a trade the journal lacks.</li>
+            <li>A torn final line (a crash mid-write) was never acknowledged, so replay drops it and truncates the file before new appends. A test covers this.</li>
+            <li><code>fflush</code> survives a process crash, not power loss. Group-commit <code>fsync</code> is the next measured experiment.</li>
+          </ul>
+        </div>
+      </details>
+    </article>
+
+    <!-- ============================== U3 Quant -->
+    <article class="chapter reveal" id="quant" data-domain="quant" aria-labelledby="quant-title">
+      <div class="ch-head">
+        <span class="ref" aria-hidden="true">U3</span>
+        <div>
+          <p class="ch-meta">Quantitative research · Python</p>
+          <h3 id="quant-title">Testing trading ideas honestly, and measuring tail risk</h3>
+          <p class="sum">Two projects with one question: how much of a result survives when the method gets stricter?</p>
+        </div>
+      </div>
+
+      <div class="duo">
+        <div id="backtester">
+          <div class="subhead"><h4>quant-trading-backtester</h4><a href="https://github.com/kramarker/quant-trading-backtester">Code ↗</a></div>
+          <div class="sheet">
+            <dl>
+              <div class="row"><dt>Problem</dt><dd>One train/test split picks parameters that look great and then fail. I backtested MA-crossover, RSI and Bollinger strategies on SPY, QQQ and AAPL, with next-day execution and 0.1% costs.</dd></div>
+              <div class="row"><dt>My part</dt><dd>The framework, strategies, metrics, optimizer and cross-asset study. Walk-forward validation, tests and CI were AI-assisted; I reviewed, tested and verified them.</dd></div>
+              <div class="row"><dt>Decisions</dt><dd><ol><li><strong>Walk-forward, 11 folds.</strong> MA windows are picked from 16 pairs on two years of training data, then tested on the next quarter.</li><li><strong>Next-day execution.</strong> A signal computed from today's close trades tomorrow, so there's no look-ahead.</li></ol></dd></div>
+              <div class="row"><dt>Limits</dt><dd>With 2–9 trades per test period, differences are weak evidence. On SPY it doesn't beat buy-and-hold on return; it cuts drawdown. A backtest is not live performance.</dd></div>
+            </dl>
+          </div>
+          <div class="panel" style="margin-top:16px">
+            <div class="panel-head"><span class="panel-title">Out-of-sample return per fold</span>
+              <div class="tabs" role="group" aria-label="Ticker"><button class="tab" type="button" aria-pressed="true" data-tk="SPY">SPY</button><button class="tab" type="button" aria-pressed="false" data-tk="QQQ">QQQ</button><button class="tab" type="button" aria-pressed="false" data-tk="AAPL">AAPL</button></div>
+            </div>
+            <div class="panel-body">
+              <div class="key"><span><i class="k1"></i>MA-crossover, walk-forward</span><span><i class="k2"></i>Buy-and-hold</span></div>
+              <div class="chart" id="chart-folds" role="img" aria-label="Grouped bars of quarterly out-of-sample returns, strategy versus buy-and-hold, for the selected ticker"><p class="chart-fallback">Interactive chart needs JavaScript; the data table below has every value.</p></div>
+              <div class="tiles" id="folds-tiles">
+                <div class="tile"><div class="t">OOS Sharpe</div><div class="n">1.38</div><div class="c">vs 1.43 buy-and-hold</div></div>
+                <div class="tile"><div class="t">Max drawdown</div><div class="n">−10.2%</div><div class="c">vs −18.8%</div></div>
+                <div class="tile"><div class="t">Folds ahead</div><div class="n">4 / 11</div><div class="c">6 different window pairs</div></div>
+              </div>
+              <p class="note" id="folds-total">SPY total out-of-sample return: 51.7% vs 76.4% buy-and-hold, 11 quarters from Mar 2023 to Jan 2026.</p>
+              <details class="table"><summary id="folds-table-l">Data table (SPY)</summary>
+                <table><thead><tr><th>Test quarter</th><th>Windows</th><th>Strategy</th><th>Buy-and-hold</th></tr></thead><tbody id="folds-tbody">
+                  <tr><td>Q2'23</td><td>10/50</td><td>7.49%</td><td>9.56%</td></tr><tr><td>Q3'23</td><td>30/150</td><td>−3.09%</td><td>−1.84%</td></tr><tr><td>Q4'23</td><td>30/150</td><td>0.92%</td><td>11.69%</td></tr><tr><td>Q1'24</td><td>30/200</td><td>10.09%</td><td>9.88%</td></tr><tr><td>Q2'24</td><td>30/200</td><td>5.34%</td><td>4.78%</td></tr><tr><td>Q3'24</td><td>15/200</td><td>4.72%</td><td>5.53%</td></tr><tr><td>Q4'24</td><td>15/200</td><td>3.69%</td><td>2.87%</td></tr><tr><td>Q1'25</td><td>30/100</td><td>−4.16%</td><td>−3.74%</td></tr><tr><td>Q2'25</td><td>20/200</td><td>8.20%</td><td>11.10%</td></tr><tr><td>Q3'25</td><td>20/200</td><td>8.01%</td><td>7.31%</td></tr><tr><td>Q4'25</td><td>20/200</td><td>2.29%</td><td>2.39%</td></tr>
+                </tbody></table>
+              </details>
+              <p class="note">Source: <code>results/walk_forward/*_folds.csv</code> and <code>walk_forward_summary.csv</code> in the repo.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="risk">
+          <div class="subhead"><h4>quant-risk-simulator</h4><a href="https://github.com/kramarker/quant-risk-simulator">Code ↗</a></div>
+          <div class="sheet">
+            <dl>
+              <div class="row"><dt>Problem</dt><dd>How much does the <em>shape</em> of the return distribution, not just its volatility, change a one-year tail-risk estimate? 5,000 paths × 252 days per scenario.</dd></div>
+              <div class="row"><dt>My part</dt><dd>The simulator, the four return models, the metrics and the plots. Tests and CI were AI-assisted; I reviewed, tested and verified them.</dd></div>
+              <div class="row"><dt>Decisions</dt><dd><ol><li><strong>Variance-matched Student-t (df = 5)</strong>, so only the tails differ from the Gaussian.</li><li><strong>5-day block bootstrap of real SPY returns</strong>, which keeps volatility clustering that i.i.d. draws destroy.</li></ol></dd></div>
+              <div class="row"><dt>Limits</dt><dd>Parametric models are i.i.d. The results describe the models, not a forecast.</dd></div>
+            </dl>
+          </div>
+          <div class="panel" style="margin-top:16px">
+            <div class="panel-head"><span class="panel-title">One-year tail loss by model</span>
+              <div class="tabs" role="group" aria-label="Tail level"><button class="tab" type="button" aria-pressed="true" data-lvl="1">1% tail</button><button class="tab" type="button" aria-pressed="false" data-lvl="5">5% tail</button></div>
+            </div>
+            <div class="panel-body">
+              <div class="key"><span><i class="dot1"></i>VaR (loss threshold)</span><span><i class="dot2"></i>CVaR (average loss beyond it)</span></div>
+              <div class="chart" id="chart-risk" role="img" aria-label="Dot plot of VaR and CVaR for four return models at the selected tail level"><p class="chart-fallback">Interactive chart needs JavaScript; the data table below has every value.</p></div>
+              <p class="note" style="margin-top:4px"><b style="color:var(--ink);font-weight:500">Finding:</b> fat-tailed daily returns barely move annual VaR once summed over 252 independent days (−20.9% → −20.7%). Resampling real blocks does (−23.6%), because it keeps volatility clustering.</p>
+              <details class="table"><summary>Data table</summary>
+                <table><thead><tr><th>Model</th><th>VaR 5%</th><th>CVaR 5%</th><th>VaR 1%</th><th>CVaR 1%</th></tr></thead><tbody>
+                  <tr><td>Gaussian</td><td>−12.9%</td><td>−17.9%</td><td>−20.9%</td><td>−24.5%</td></tr>
+                  <tr><td>Student-t (df 5)</td><td>−13.1%</td><td>−18.1%</td><td>−20.7%</td><td>−25.3%</td></tr>
+                  <tr><td>Block bootstrap</td><td>−13.7%</td><td>−19.5%</td><td>−23.6%</td><td>−28.3%</td></tr>
+                  <tr><td>Stressed volatility</td><td>−34.9%</td><td>−41.8%</td><td>−46.3%</td><td>−51.1%</td></tr>
+                </tbody></table>
+              </details>
+              <p class="note">Source: <code>results/scenario_summary.csv</code> in the repo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ============================== U4 Data -->
+    <article class="chapter reveal" id="data" data-domain="data" aria-labelledby="data-title">
+      <div class="ch-head">
+        <span class="ref" aria-hidden="true">U4</span>
+        <div>
+          <p class="ch-meta">Data engineering · SQL · December 2026</p>
+          <h3 id="data-title">chicago-bikeshare-sql: 5.7 million trips, validated and queried</h3>
+          <p class="sum">Loads the public 2024 Chicago bike-share trip files and NOAA daily weather into a normalized SQLite schema, then answers questions in plain SQL with joins, CTEs and window functions.</p>
+        </div>
+        <div class="ch-links">
+          <a href="https://github.com/kramarker/chicago-bikeshare-sql">Code <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10 10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="https://github.com/kramarker/chicago-bikeshare-sql/blob/main/results/REPORT.md">Results</a>
+          <a href="https://github.com/kramarker/chicago-bikeshare-sql/blob/main/docs/DESIGN.md">Design</a>
+        </div>
+      </div>
+      <div class="ch-body">
+        <div class="sheet">
+          <dl>
+            <div class="row"><dt>Problem</dt><dd>The public files are large and messy: sub-minute false starts, multi-day "trips", duplicate ride IDs, dockless trips with no station, and several spellings per station.</dd></div>
+            <div class="row"><dt>My part</dt><dd>Built in December 2026 with AI assistance. I reviewed, tested and verified the pipeline, queries and results.</dd></div>
+            <div class="row"><dt>Decisions</dt><dd><ol><li><strong>Validate in Python, transform in SQL.</strong> Every rejected row is kept with its file, line and rule, and set-based SQL handles duplicates and the station dimension.</li><li><strong>One transaction per file, keyed by SHA-256.</strong> Re-runs skip; a changed file replaces only its own rows.</li></ol></dd></div>
+            <div class="row verified"><dt>Verified</dt><dd><ul class="stats"><li><b>5,682,196</b> rows read</li><li><b>2.39%</b> rejected</li><li><b>1,761</b> stations</li><li><b>34</b> tests</li></ul></dd></div>
+            <div class="row"><dt>Limits</dt><dd>Weather effects are observational, from a single station (O'Hare). December 2024 is missing. SQLite is single-user.</dd></div>
+          </dl>
+        </div>
+        <div class="panel" data-tabs>
+          <div class="panel-head">
+            <span class="panel-title">Instrument · U4</span>
+            <div class="tabs" role="tablist" aria-label="Data views">
+              <button class="tab" role="tab" aria-selected="true" aria-controls="data-temp" id="tab-data-temp">Weather</button>
+              <button class="tab" role="tab" aria-selected="false" aria-controls="data-idx" id="tab-data-idx" tabindex="-1">Index</button>
+              <button class="tab" role="tab" aria-selected="false" aria-controls="data-dq" id="tab-data-dq" tabindex="-1">Data quality</button>
+            </div>
+          </div>
+          <div class="panel-body" role="tabpanel" id="data-temp" aria-labelledby="tab-data-temp">
+            <div class="ctl">
+              <span class="key" style="margin:0"><span><i class="k1"></i><span id="temp-metric-l">Average rides per day</span></span></span>
+              <div class="tabs" role="group" aria-label="Metric"><button class="tab" type="button" aria-pressed="true" data-metric="rides">Rides / day</button><button class="tab" type="button" aria-pressed="false" data-metric="casual">Casual share</button></div>
+            </div>
+            <div class="chart" id="chart-temp" role="img" aria-label="Bar chart of average daily rides by daily high temperature band"><p class="chart-fallback">Interactive chart needs JavaScript; the data table below has every value.</p></div>
+            <p class="note" style="margin-top:4px">Rain (≥ 5 mm) vs a dry day <em>in the same month</em>: members ride <b style="color:var(--ink)">0.87×</b>, casual riders <b style="color:var(--ink)">0.81×</b>. Descriptive only: temperature moves with season and daylight.</p>
+            <details class="table"><summary>Data table</summary>
+              <table><thead><tr><th>Daily high</th><th>Days</th><th>Avg rides/day</th><th>Casual share</th></tr></thead><tbody>
+                <tr><td>Below 0 °C</td><td>11</td><td>2,262</td><td>17.8%</td></tr><tr><td>0–10 °C</td><td>67</td><td>6,683</td><td>20.8%</td></tr><tr><td>10–20 °C</td><td>74</td><td>12,931</td><td>30.1%</td></tr><tr><td>20–28 °C</td><td>109</td><td>20,968</td><td>38.6%</td></tr><tr><td>28 °C and up</td><td>74</td><td>24,747</td><td>42.3%</td></tr>
+              </tbody></table>
+            </details>
+          </div>
+          <div class="panel-body" role="tabpanel" id="data-idx" aria-labelledby="tab-data-idx" hidden>
+            <p style="font-size:14.5px;color:var(--ink-2);margin-bottom:14px">Trips leaving one station in one week, on 5.5 M rows. The composite index <code>(start_station_id, trip_date)</code> serves both "this station" and "this station in this range" through its leftmost prefix.</p>
+            <div class="plan">
+              <div class="p"><span>Without index</span><span class="v">4,281 ms</span><code>SCAN trips</code><span class="track" style="grid-column:1/-1"><span class="bar" style="width:91%;background:var(--s2)"></span></span></div>
+              <div class="p"><span>With index</span><span class="v">3.7 ms</span><code>SEARCH trips USING INDEX idx_trips_start_station (start_station_id=? AND trip_date&gt;? AND trip_date&lt;?)</code><span class="track" style="grid-column:1/-1"><span class="bar" style="width:14.2%;background:var(--s1)"></span></span></div>
+            </div>
+            <p class="note">Bars use a log scale (1 ms to 10 s); the real ratio is ~1,160×. Median of 5 runs on a laptop; a second full run gave 1,322×. Daily totals for one week: 4,524 ms → 44 ms with a covering index on <code>trip_date</code>.</p>
+          </div>
+          <div class="panel-body" role="tabpanel" id="data-dq" aria-labelledby="tab-data-dq" hidden>
+            <p style="font-size:14.5px;color:var(--ink-2);margin-bottom:14px">Every dropped row is stored with its reason. 135,936 of 5,682,196 rows were rejected:</p>
+            <div class="barlist">
+              <div class="r"><span class="t2">Under 60 s (false start)</span><span class="track"><span class="bar" style="width:100%"></span></span><span class="v">127,461</span></div>
+              <div class="r"><span class="t2">Over 24 h (lost bike)</span><span class="track"><span class="bar" style="width:5.85%"></span></span><span class="v">7,455</span></div>
+              <div class="r"><span class="t2">End before start</span><span class="track"><span class="bar" style="width:.57%"></span></span><span class="v">723</span></div>
+              <div class="r"><span class="t2">Duplicate ride ID</span><span class="track"><span class="bar" style="width:.13%"></span></span><span class="v">168</span></div>
+              <div class="r"><span class="t2">Outside Chicago area</span><span class="track"><span class="bar" style="width:.1%"></span></span><span class="v">129</span></div>
+            </div>
+            <p class="note">Finding: the operator says it removes trips under 60 seconds, but 127,461 remain in the 2024 files. Another 17.6% of loaded trips have no start station; every one is an e-bike or scooter parked off-dock, so they're kept, not rejected.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================================================================ ABOUT -->
+<section id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="kicker">About</p><h2 id="about-title">Background</h2></div></div>
+    <div class="about-grid">
+      <div class="stack-card">
+        <div class="card reveal">
+          <h3>Education</h3>
+          <div class="entry"><div class="t">University of Illinois Urbana-Champaign</div><div class="m">Expected May 2028</div>
+            <p>B.S. Computer Engineering, Grainger College of Engineering<br>B.S. Mathematics, Applied Mathematics concentration, College of LAS</p>
+            <p>James Scholar</p></div>
+        </div>
+        <div class="card reveal">
+          <h3>Leadership</h3>
+          <div class="entry"><div class="t">NOBE · Technical Team Manager</div><div class="m">Jan 2025 – Jan 2026</div><p>A plastic-to-filament venture. Cozad New Venture Challenge; funding secured.</p></div>
+          <div class="entry"><div class="t">Assyrian Student Association · Membership Director</div><div class="m">Aug 2025 – present</div></div>
+          <div class="entry"><div class="t">Horizon Therapeutics (Amgen) case challenge</div><div class="m">Winning team · team lead</div></div>
+        </div>
+      </div>
+      <div class="stack-card">
+        <div class="card reveal">
+          <h3>Skills</h3>
+          <div class="skills">
+            <div><span class="k">Languages</span><span>C++20, Python, C, SystemVerilog <span class="basic">· SQL (basic) · MATLAB (basic)</span></span></div>
+            <div><span class="k">Systems</span><span>CMake, GoogleTest, Google Benchmark, ASan/UBSan, write-ahead logging</span></div>
+            <div><span class="k">Quant</span><span>pandas, NumPy, SciPy, Monte Carlo, walk-forward validation</span></div>
+            <div><span class="k">Data</span><span>SQLite, schema design, indexing and query plans, data validation</span></div>
+            <div><span class="k">Hardware</span><span>Vivado / Vitis, xsim, MicroBlaze, AXI4-Lite, HDMI</span></div>
+            <div><span class="k">Tools</span><span>Git, GitHub Actions, Linux</span></div>
+            <div><span class="k">Spoken</span><span>English, Assyrian (native) · Spanish (advanced) · Arabic (intermediate)</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ CONTACT -->
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="box">
+      <div>
+        <h2 id="contact-title">Let's talk.</h2>
+        <p>I'm looking for Summer 2027 internships in software, systems, quantitative development, data and embedded engineering. U.S. citizen.</p>
+      </div>
+      <div class="cta">
+        <a class="btn primary" href="mailto:markantar30@gmail.com">markantar30@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/-markantar">LinkedIn</a>
+        <a class="btn" href="https://github.com/kramarker">GitHub</a>
+      </div>
+    </div>
+  </div>
 </section>
 </main>
-<footer><div class="wrap">Every number on this page comes from a test, benchmark or result file in the linked repositories. Each repository's README has a short "Development and attribution" section: where AI tools helped, I reviewed, tested and verified the result.</div></footer>
+<nav class="rail" aria-label="Project progress">
+  <span class="fill" aria-hidden="true"></span>
+  <ol>
+    <li><a href="#fpga" data-rail="fpga"><span class="dot">U1</span><span class="lbl">FPGA</span></a></li>
+    <li><a href="#lob" data-rail="lob"><span class="dot">U2</span><span class="lbl">SYSTEMS</span></a></li>
+    <li><a href="#quant" data-rail="quant"><span class="dot">U3</span><span class="lbl">QUANT</span></a></li>
+    <li><a href="#data" data-rail="data"><span class="dot">U4</span><span class="lbl">DATA</span></a></li>
+    <li><a href="#about" data-rail="about"><span class="dot">·</span><span class="lbl">ABOUT</span></a></li>
+  </ol>
+</nav>
+
+<footer>
+  <div class="wrap">
+    <span>© 2027 Mark Antar · Every number on this page comes from a test, benchmark or result file in the linked repositories.</span>
+    <span>Site built with AI assistance · Set in IBM Plex (OFL)</span>
+  </div>
+</footer>
+
+<script src="js/site.js" defer></script>
+<script src="js/orderbook.js" defer></script>
 </body>
 </html>
